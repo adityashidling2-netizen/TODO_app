@@ -2,14 +2,14 @@ let input = document.getElementById("inpbox");
 let msg = document.getElementById("notask");
 let btn_c = document.getElementById("button-container");
 let container = document.getElementById("listtasks");
-
+let smsg = document.getElementById("stext")
 
 function taskinput() {
     if (input.value === "") {
         msg.innerHTML = "Enter the task first....";
         setTimeout(() => {
             msg.innerHTML = "";
-        }, 1000);
+        }, 2000);
         return;
     }
 
@@ -65,7 +65,7 @@ function taskinput() {
             current_tasks.appendChild(btn_holder);
         }
     }
-    
+
     delete_btn.addEventListener("click", () => {
         tasks.remove();
     });
@@ -83,8 +83,8 @@ input.focus();
 
 container.style.display = "none";
 function show_task() {
-    let count = container.querySelectorAll(".taskname").length;
-    if (count === 0) {
+    let count = document.getElementsByClassName("taskname");
+    if (count.length === 0) {
         msg.innerHTML = "No tasks to show!...";
         setTimeout(() => {
             msg.innerHTML = "";
@@ -92,13 +92,17 @@ function show_task() {
         container.style.display = "none";
     }
     else {
+        for ( let i = 0; i<count.length; i++){
+            count[i].style.display = "flex";
+        }
         container.style.display = "block";
     }
 }
 
 let hidetask = document.getElementById("cancel-btn");
+
 hidetask.addEventListener("click", () => {
-    
+
     container.style.display = "none";
 });
 
@@ -106,4 +110,46 @@ function enter_task(event) {
     if (event.key === "Enter") {
         taskinput();
     }
+}
+let ser = document.getElementById("serinp");
+
+function search(){
+    let task = document.getElementsByClassName("taskname");
+    let text = document.getElementsByClassName("task-text");
+    let matched = false;
+    let servalue = ser.value.toLowerCase();
+
+    if ( servalue === ""){
+        smsg.innerHTML = "Enter the task to find";
+        setTimeout(() => {
+            smsg.innerHTML = ""
+        }, 2000);
+    }
+    container.style.display = "block"
+
+    for(let i =0; i<task.length; i++){
+        let spantext = text[i].textContent.toLowerCase().trim();
+
+        if (spantext.includes(servalue)){
+            task[i].style.display = "flex";
+            matched=true;
+        }
+        else{
+            task[i].style.display = "none";
+        }
+
+    }
+    if (!matched){
+        smsg.innerHTML = "Task not in list ❌";
+        setTimeout(() => {
+            smsg.innerHTML = ""
+        }, 2000);
+    }
+    else{
+        smsg.innerHTML = "Task found ✅";
+        setTimeout(() => {
+            smsg.innerHTML = ""
+        }, 2000);
+    }
+    
 }
