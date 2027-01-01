@@ -154,7 +154,7 @@ function search(){
     
 }
 function serenter(event){
-    if(event.key="Enter"){
+    if(event.key ==="Enter"){
         search();
     }
 }
