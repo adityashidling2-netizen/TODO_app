@@ -17,8 +17,8 @@
         <div class="maincard">
             <div class="sercard">
                 <input type="text" placeholder="Search tasks..." class="inp" id="serinp" onkeydown="enter(event)">
-                <button class="btn" id="ser-btn" onclick="sertask()">ENTER</button>
-                <h4 class="h4" id="sdis"></h4>
+                <button class="btn" id="ser-btn" onclick="search()">ENTER</button>
+                <h4 class="h4" id="stext"></h4>
                 
             </div>
             
@@ -28,7 +28,7 @@
             </div>
 
             <div class="addcard">
-                <button id="view-btn" onclick="show_task()"><img src="view.png" alt="eye" > ViewAll task</button>
+                <button id="view-btn" onclick="show_task()"><img src="view.jpg" alt="eye" > ViewAll task</button>
                 <input type="text" id="inpbox" placeholder="Add tasks..." class="inp" onkeydown="enter_task(event)">
                 <button class="btn" id="entertask" onclick="taskinput()"> ENTER </button>
                 <h4 class="h4" id="notask"></h4>               
