@@ -181,10 +181,10 @@ img{
 .sercard{
     width: min(28em, 90%);
 }
-#sdis{
+#stext{
     color: black;
     position: relative;
-    top: 3px;
+    
     z-index: 1;
 
     font-weight: 400;
@@ -201,7 +201,7 @@ img{
 }
 
 .tasklist .taskname{
-    background-color: rgba(222, 233, 238, 0.78);
+    background-color: #90d4fb;
     color: black;
 
     font-size: 18px;
@@ -220,6 +220,12 @@ img{
     display: flex;
     justify-content: space-between;
     align-items: center;
+}
+.task-text{
+    font-weight: 600;
+    font-size: 20px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: #014b36;
 }
 .delete-btn{
     background: none;
